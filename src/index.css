@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Core palette */
+    --bg: #0D0D0D;
+    --surface: #1A1A1A;
+    --surface-2: #242424;
+    --surface-3: #2E2E2E;
+    --media-bg: #000000;
+
+    /* Text */
+    --text: #F5F5F5;
+    --text-muted: #8C8C8C;
+
+    /* Accent (switch --accent and --on-accent to re-theme the whole app) */
+    --accent: #FFFFFF;
+    --on-accent: #0D0D0D;
+    --accent-hover: #E6E6E6;
+    --accent-soft: rgba(255, 255, 255, 0.12);
+    --on-accent-muted: #595959;
+    --on-accent-track: rgba(13, 13, 13, 0.14);
+
+    /* Danger (strictly for delete & active recording) */
+    --danger: #F87171;
+    --on-danger: #0D0D0D;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+
+    /* Overlays & scrims */
+    --scrim: rgba(0, 0, 0, 0.72);
+    --thumb-badge-bg: rgba(13, 13, 13, 0.68);
+    --handle-bg: rgba(245, 245, 245, 0.24);
+    --focus-ring: rgba(255, 255, 255, 0.36);
+
+    /* Waveform tokens */
+    --wave-row-1: #1A1A1A;
+    --wave-row-2: #212121;
+    --wave-divider: rgba(255, 255, 255, 0.06);
+    --wave-tick: rgba(245, 245, 245, 0.30);
+    --wave-out-of-range: rgba(0, 0, 0, 0.45);
+    --wave-orig: rgba(245, 245, 245, 0.62);
+    --wave-orig-muted: rgba(245, 245, 245, 0.18);
+    --wave-user-block: rgba(255, 255, 255, 0.08);
+    --wave-user-block-selected: rgba(255, 255, 255, 0.16);
+    --wave-user-stroke: rgba(255, 255, 255, 0.22);
+    --wave-user: #FFFFFF;
+    --wave-user-dim: rgba(245, 245, 245, 0.80);
+    --wave-user-muted: rgba(245, 245, 245, 0.24);
+    --wave-pill-bg: rgba(13, 13, 13, 0.92);
+
+    /* Radii */
+    --radius-card: 30px;
+    --radius-card-lg: 34px;
+    --radius-media: 22px;
+    --radius-sheet: 32px;
+    --radius-pill: 9999px;
+
+    /* Spacing */
+    --space-page-x: 20px;
+    --space-card-gap: 14px;
+    --space-card-pad: 20px;
+    --touch-min: 44px;
+
+    /* Typography */
+    --font-display: 'Lexend', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Type scale */
+    --text-display: clamp(2rem, 6.5vw, 2.5rem);
+    --text-sheet-title: 1.5rem;
+    --text-stat: clamp(2rem, 7vw, 2.65rem);
+
+    /* Motion */
+    --dur-fast: 180ms;
+    --dur-sheet: 240ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Scrollbar */
+    --scrollbar-thumb: rgba(245, 245, 245, 0.16);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: var(--radius-pill);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.interactive-press {
+  transition: transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.interactive-press:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialogFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes recordHeartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--danger-soft);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 0 0 12px var(--danger-soft);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp var(--dur-sheet) var(--ease-out);
+}
+
+.animate-dialog-in {
+  animation: dialogFadeIn var(--dur-fast) var(--ease-out);
+}
+
+.animate-record-pulse {
+  animation: recordHeartbeat 1.25s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-press,
+  .animate-sheet-up,
+  .animate-dialog-in,
+  .animate-record-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Range slider pill styling */
+input[type="range"].accent-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--surface-3);
+  height: 6px;
+  border-radius: var(--radius-pill);
+  outline: none;
+}
+
+input[type="range"].accent-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+}
+
+input[type="range"].accent-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--surface);
+}

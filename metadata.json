@@ -1,0 +1,6 @@
+{
+  "name": "Luyện Ngữ Điệu",
+  "description": "Ứng dụng luyện ngữ điệu và shadowing với video, transcript đồng bộ và ghi âm so sánh sóng âm.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
